@@ -10,4 +10,6 @@ void init_tab(Annee *tab){
       tab[i].nb_bgraves=0;
       tab[i].nb_blegers=0;
   }
+int lecture(char *nom, Annee *tab){
+  FILE *f = fopen (nom, r
 }
