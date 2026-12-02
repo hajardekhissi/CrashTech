@@ -12,7 +12,7 @@ void init_tab(Annee *tab){
   }
 int lecture(char *nom_fichier , Annee *tab){
   FILE *f = fopen(nom_fichier, "r");
-  char ligne[256];#tableau de caractere pr stocker une ligne du csv
+  char ligne[256]; #tableau de caractere pr stocker une ligne du csv
 
   int year;
   int collision_id;
@@ -28,6 +28,10 @@ int lecture(char *nom_fichier , Annee *tab){
   }
 
   while(fgets(ligne,256,f)!=NULL){
-    if(sscanf(ligne,"%d;%d;%d",&year, &collision_id, &severity)==3
+    if(sscanf(ligne,"%d;%d;%d",&year, &collision_id, &severity)==3){
+      i=year-2005; #calcule l'indice de l'annee
+      if(i>=0 && i<20){
+        
+      
       
 }
