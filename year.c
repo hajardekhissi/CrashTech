@@ -15,5 +15,10 @@ int lecture(char *nom_fichier , Annee *tab){
   char ligne[256];#tableau de caractere pr stocker une ligne du csv
   int year;
   int collision_id;
-  int 
+  int vehicle_id;
+  int location;
+  int user_type;
+  int severity;
+
+  int ancien_id =-1 #cela signifie qu'aucun accident n'a ete lu
 }
