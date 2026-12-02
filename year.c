@@ -10,6 +10,10 @@ void init_tab(Annee *tab){
       tab[i].nb_bgraves=0;
       tab[i].nb_blegers=0;
   }
-int lecture(char *nom, Annee *tab){
-  FILE *f = fopen (nom, r
+int lecture(char *nom_fichier , Annee *tab){
+  FILE *f = fopen(nom_fichier, "r");
+  char ligne[256];#tableau de caractere pr stocker une ligne du csv
+  int year;
+  int collision_id;
+  int 
 }
