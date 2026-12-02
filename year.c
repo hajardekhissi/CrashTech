@@ -31,6 +31,12 @@ int lecture(char *nom_fichier , Annee *tab){
     if(sscanf(ligne,"%d;%d;%d",&year, &collision_id, &severity)==3){
       i=year-2005; #calcule l'indice de l'annee
       if(i>=0 && i<20){
+        if(collision_id!=ancien_id || year!=ancienne_annee){
+          tab[i].accidents++;
+          ancien_id=collision_id;
+          ancienne_annee=year;
+        }
+        
         
       
       
