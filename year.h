@@ -9,5 +9,10 @@ typedef struct Annee{
   int nb_blegers;
 } Annee;
 
+void init_tab(Annee *tab);
+int lecture(char *nom_fichier, Annee *tab);
+void affichage(Annee *tab, int year);
+void menu(Annee *tab);
+void year_data(char *nom_fichier);
 
 #endif
