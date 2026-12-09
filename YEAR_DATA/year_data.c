@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "year.h"
+#include "year_data.h"
 
 void init_tab(Annee *tab){
   for (int i=0;i<20;i++){
