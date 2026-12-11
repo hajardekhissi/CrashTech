@@ -304,3 +304,4 @@ void pyramide_age(Age *maillon,int sexe,int role){
         menu_age(maillon);
         liberer_liste(maillon);
     }
+
