@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "year_data.h"
-
+//initialise les compteurs  pr chaque annee a zero
 void init_tab(Annee *tab){
   for (int i=0;i<20;i++){
       tab[i].accidents=0;
@@ -11,6 +11,7 @@ void init_tab(Annee *tab){
       tab[i].nb_blegers=0;
   }
 }
+//lis le fichier pr compter les accidents sans doublons et les victimes selon leur gravite pr chaque annne
   int lecture(char *nom_fichier , Annee *tab){
     FILE *f = fopen(nom_fichier, "r");
     char ligne[256]; //tableau de caractere pr stocker une ligne du csv
@@ -96,7 +97,7 @@ printf("Lecture terminee !\n");
     return 1;
 
   }
-
+//affichage d stat de l'annee choisi
 void affichage(Annee *tab,int year){
   int i=year-2005;
 
