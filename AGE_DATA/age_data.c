@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "age_data.h"
 
+//on cree un maillon pr un age et on met tt les compteurs a zero
 Age *creer_maillon(int age){
     Age *nouveau=malloc(sizeof(Age));
     if(nouveau==NULL){
@@ -19,6 +20,8 @@ Age *creer_maillon(int age){
     return nouveau;
 }
 
+//on parcours la liste pour boir si un maillon existe pr cet age 
+//si on trouve pas on va renvoyer NULL
 Age *recherche_age(Age *maillon,int age){
     while(maillon!=NULL){
         if(maillon->age==age){
@@ -28,6 +31,10 @@ Age *recherche_age(Age *maillon,int age){
     }
     return NULL;
 }
+
+//on lit le fichier ligne par ligne pr calculer lage des personnes
+//on cree maillon si age n'existe pas ds la liste encore 
+//et on augmente le compteur correspondants au sexe et au role
 Age *lecture_age(char *nom_fichier){
     FILE *f=fopen(nom_fichier,"r");
     char ligne[256];
@@ -82,12 +89,14 @@ Age *lecture_age(char *nom_fichier){
                     maillon->femmes_pietonnes++;
                 }
             }
-        } // Fin du if sscanf
-    } // Fin du while
+        } 
+    } 
 
     fclose(f);
     return p_maillon;
 }
+//sa recupere le nbr de prsn pr un age
+//selon le sexe et le role choisis
 int compteur_age(Age *maillon,int sexe,int role){
     int nb=0;
 
@@ -145,6 +154,9 @@ int compteur_age(Age *maillon,int sexe,int role){
 
     return nb;
 }
+
+//on calcul le nbr total de personne et on cherche lage max 
+//puis grace a ca on calcule le pourcentage pr chaque age et on affiche les resultat avec d etoile du + grand au +petit age
 void pyramide_age(Age *maillon,int sexe,int role){
     Age *p=maillon;
     int total=0;
@@ -187,6 +199,7 @@ void pyramide_age(Age *maillon,int sexe,int role){
         }
     }
 }
+//sa permet l'utilisateur de choisir les stat qu'il veut afficher et on appelle la fontction pyramide_age en fonct du choix
     void menu_age(Age *maillon){
 
         int choix;
@@ -286,6 +299,7 @@ void pyramide_age(Age *maillon,int sexe,int role){
             }
         }while(choix!=4);
 }
+//sa libere maillon un par un en gardant ladresse du suivant pr pas perdre le reste de la liste
     void liberer_liste(Age *maillon){
 
     Age *p; // Permet de conserver l'adresse du chainon suivant
