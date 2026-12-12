@@ -36,7 +36,7 @@ Vehicule *creer_vehicule(int vehicle_id, int purpose){
 
     return nouveau;
 }
-
+//creation d'un noeud pr un accident 
 Accident *creer_accident(char *identifiant){
     Accident *nouveau = malloc(sizeof(Accident));
 
@@ -53,7 +53,7 @@ Accident *creer_accident(char *identifiant){
 
     return nouveau;
 }
-
+//cherche un vehicule dans la liste chainee
 Vehicule *recherche_vehicule(Vehicule *maillon, int vehicle_id){
     while(maillon != NULL){
         if(maillon->vehicle_id == vehicle_id){
@@ -63,7 +63,7 @@ Vehicule *recherche_vehicule(Vehicule *maillon, int vehicle_id){
     }
     return NULL;
 }
-
+//cherche un accident ds l'avl grace a son id
 Accident *recherche_accident(Accident *a, char *identifiant){
     if(a == NULL){
         return NULL;
@@ -145,7 +145,7 @@ Accident *doubleRotationDroite(Accident *a){
     a->gauche = rotationGauche(a->gauche);
     return rotationDroite(a);
 }
-
+//sa choisi la rotation selon le desequilibre du noeud
 Accident *equilibrerAVL(Accident *a){
     if(a->equilibre >= 2){
         if(a->droite->equilibre >= 0){
@@ -167,6 +167,7 @@ Accident *equilibrerAVL(Accident *a){
 
     return a;
 }
+//sa insere un accident ds lavl tt en gardant lavl equilibre
 Accident *insertionAVL(Accident *a, char *identifiant, int *h){
     if(a == NULL){
         *h = 1;
@@ -198,7 +199,7 @@ Accident *insertionAVL(Accident *a, char *identifiant, int *h){
     return a;
 }
 
-
+//sa lit le fichier et construit l'avl avec les vehicule et victime
 Accident *lecture_crash(char *nom_fichier){
     FILE *f=fopen(nom_fichier,"r");
     char ligne[256];
@@ -261,7 +262,7 @@ Accident *lecture_crash(char *nom_fichier){
     fclose(f);
     return racine;
 }
-
+//affiche tt les infos d vehicules et victimes de l'accident
 void affichage_crash(Accident *a){
 
     if(a==NULL){
@@ -393,6 +394,7 @@ void menu_crash(Accident *racine){
         printf("Annee ou identifiant invalide\n");
     }
 }
+//libere la liste des victimes
 void liberer_victimes(Victime *victime){
     Victime *p;
 
@@ -402,7 +404,7 @@ void liberer_victimes(Victime *victime){
         victime=p;
     }
 }
-
+//libere la liste des vehicule et de leur victimes
 void liberer_vehicules(Vehicule *v){
     Vehicule *p;
 
@@ -413,7 +415,7 @@ void liberer_vehicules(Vehicule *v){
         v=p;
     }
 }
-
+//libere les noeud de l'avl et leur listes
 void liberer_avl(Accident *a){
     if(a==NULL){
         return;
